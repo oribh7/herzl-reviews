@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מרפסת של הרצל</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f5f5, #ffffff);
+  direction: rtl;
+}
+
+.rating-wrapper {
+  text-align: center;
+  background: #fff;
+  padding: 50px 30px;
+  border-radius: 20px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+  max-width: 350px;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.small-text {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #777;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.star {
+  font-size: 50px;
+  cursor: pointer;
+  color: #ddd;
+  transition: 0.2s;
+}
+
+.star.hovered,
+.star.selected {
+  color: gold;
+}
+
+.star.highlight {
+  transform: scale(1.15);
+}
+</style>
+</head>
+
+<body>
+
+<div class="rating-wrapper">
+  <h1>איך הייתה החוויה שלך במרפסת של הרצל?</h1>
+  
+  <p class="subtitle">
+    אם נהנית מהשירות והאווירה – נשמח לדירוג ⭐⭐⭐⭐⭐ 🙏
+  </p>
+
+  <div class="stars" id="stars">
+    <span class="star" data-value="1">★</span>
+    <span class="star" data-value="2">★</span>
+    <span class="star" data-value="3">★</span>
+    <span class="star" data-value="4">★</span>
+    <span class="star highlight" data-value="5">★</span>
+  </div>
+
+  <p class="small-text">זה לוקח כמה שניות ועוזר לנו מאוד ❤️</p>
+</div>
+
+<script>
+const googleReviewLink = "https://g.page/r/CSUNRcuXVuqdEAI/review";
+const internalFormLink = "https://docs.google.com/forms/d/e/1FAIpQLSe5SgwIconlbY7hu0RO1qGRivAqthSneUTmucNFwkQaeJFjhw/viewform?usp=publish-editor";
+
+const stars = document.querySelectorAll('.star');
+
+stars.forEach((star, index) => {
+
+  star.addEventListener('mouseover', () => {
+    stars.forEach((s, i) => {
+      s.classList.toggle('hovered', i <= index);
+    });
+  });
+
+  star.addEventListener('mouseout', () => {
+    stars.forEach(s => s.classList.remove('hovered'));
+  });
+
+  star.addEventListener('click', () => {
+    const rating = Number(star.dataset.value);
+
+    // 🔥 פה התיקון שלך
+    if (rating >= 4) {
+      window.open(googleReviewLink, "_blank");
+    } else {
+      window.open(internalFormLink, "_blank");
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>
